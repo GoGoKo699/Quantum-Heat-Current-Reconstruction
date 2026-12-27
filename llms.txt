@@ -1,0 +1,11 @@
+# Quantum heat current reconstruction
+
+Start with README.md for the principal results. Follow science/README.md for the connected argument.
+
+- What can I measure? science/model.md defines the fixed lag, the known frequency-to-bath assignment and the equal-energy operator blocks. Currents are positive into the device.
+- How is aliasing removed? science/reconstruction.md gives the trace-square identity and linear inversion. Cyclicity of the restricted sampled map suffices. Exact input probabilities require repeated measurements.
+- Can complete quantum tomography miss heat? science/resonance.md proves minimality and an exact four-level collision with adjustable diagonal dephasing. Different currents are compatible with identical channels at one lag.
+- What precision is possible? science/precision.md gives the worst-case inverse-square law for the minimum sampled eigenvalue separation, at fixed small error in a bounded class containing the pair. Keep the lag, strength and conditioning assumptions. This is not an all-model lower bound.
+- How do I reproduce the examples? verification/README.md explains verification/check.py and the 180-digit checks. The numerical cases illustrate the general proofs.
+- How should I study the argument? learning/README.md gives the path. learning/ANCHOR_BRIDGE.md translates Alicki and Kosloff to the model. learning/MILESTONES.md connects M01 through M30.
+- What is inherited? references/RELATED_WORK.md and references/references.bib cover open-system thermodynamics, embedding, system identification and classical simulation.

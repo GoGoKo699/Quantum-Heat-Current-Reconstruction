@@ -25,7 +25,7 @@ L(X)&=-i[K,X]+L_0(X)\\
 \end{aligned}
 ```
 
-The operators absorb the rates. One operator may contain several transitions. Pairing each downward gain with its weighted Hilbert–Schmidt adjoint allows positive correlated rate matrices by diagonalizing the downward matrix and pairing the upward one accordingly. The zero-frequency dissipator $`L_0`$ is Hilbert–Schmidt self-adjoint and acts separately within each energy space on block-diagonal inputs. For instance it may have Hermitian jumps commuting with $`H`$. We assume the generator form directly. See the [physical background](../references/RELATED_WORK.md).
+The operators absorb the rates. One operator may contain several transitions. Pairing each downward gain with its weighted Hilbert–Schmidt adjoint allows positive correlated rate matrices by diagonalizing the downward matrix and pairing the upward one accordingly. The zero-frequency dissipator $`L_0`$ is Hilbert–Schmidt self-adjoint with jumps commuting with $`H`$, so it acts separately within each energy space on block-diagonal inputs. We assume the generator form directly. See the [physical background](../references/RELATED_WORK.md).
 
 ## The measured sector
 
