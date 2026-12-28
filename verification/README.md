@@ -58,3 +58,20 @@ At small lag offsets the script removes the common damping from the difference a
 | 0.0001 | 0.0000150922 | 0.0000135809 |
 
 These tests check local separation. The measurement bounds also require a statistical argument about the allowed experiments.
+
+## A separate all-jump detector
+
+The reconstruction script also computes [empty-window probabilities](../science/counts.md) from the inelastic exits at one time unit and at the common channel lag. It checks the exact activity slope and all thirty simple paths used to order stationary weights.
+
+Run the additional [equal-exit certificate](constant_certificate.py) from the repository root. Tested with Python, NumPy 2.3.5 and SymPy 1.14.0.
+
+```sh
+python3 -m pip install numpy==2.3.5 sympy==1.14.0
+python3 verification/constant_certificate.py
+```
+
+The [proof](../science/equal-exits.md) reduces the sign question to exact polynomial divisions, integer coefficient tests and a finite subdivision of the nonnegative orthant. A successful run reports 471 nodes. NumPy arrays use Python integers. Neither floating-point roots nor a grid of parameter values enter this check.
+
+The fixed-singleton reduction uses an independent [polynomial division](triple_midpoint.py). Run `python3 verification/triple_midpoint.py` with the same dependencies. It checks the factorization and the 144 terms of the shifted slope, whose smallest coefficient is four. This step eliminates a variable. It does not certify the final feasibility test.
+
+For a fixed singleton and equal opposite contrasts run `python3 verification/triple_cycle.py` with the same SymPy version. The [six-order calculation](triple_cycle.py) verifies the midpoint substitution, separation factor and nonnegative coefficient identities used to exclude any single-bath four-cycle.

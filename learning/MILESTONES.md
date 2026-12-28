@@ -150,7 +150,9 @@ Builds on M22 · [Resonance](../science/resonance.md)
 
 Match the coherence decay using diagonal dephasing. Derive the common channel and explain why its Choi matrix has full rank.
 
-Builds on M18, M23 · [Resonance](../science/resonance.md)
+Now add a separate unmarked counter. Derive the no-click probability, explain the error made by counting diagonal jumps, and test whether a repeated exit identifies a physical pair. For equal exits, show why the counter alone gives only a clock rate.
+
+Builds on M18, M23 · [Resonance](../science/resonance.md) · [Counting jumps](../science/counts.md)
 
 ### M25 · What splits under a small timing shift?
 

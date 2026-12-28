@@ -21,6 +21,12 @@ A measured angle cannot tell us how many full turns an oscillation made. In the 
 
 At a [four-level resonance](science/resonance.md), the sampled map loses the directions of the decaying modes. In one [numerical example](verification/README.md) the two hot currents are approximately **0.12776** and **0.12895** in the chosen energy and time units. The analytical construction proves equality of the sampled channels. A small change in the sampling interval separates them.
 
+## What if a second experiment counts every energy change?
+
+Count unmarked inelastic jumps in stationarity, keeping diagonal dephasing silent. For the two devices above, the probabilities of no clicks in one time unit are **0.074616** and **0.076485**. In fact, the [combined observations](science/counts.md) fix the current for every positive choice of strengths at this calibration. The [pair analysis](science/paired-exits.md) and [equal-exit theorem](science/equal-exits.md) extend the result to other calibrations. The [triple case](science/triple.md) describes the outstanding test.
+
+[Quantum Counting Time Arrow](https://github.com/GoGoKo699/Quantum-Counting-Time-Arrow) shows why two adjacent windows of arbitrary widths suffice to compare the entire count records of two stationary four-state chains. The thermal problem here asks what those records imply about an energy current when the sampled channels agree.
+
 ## Read and reproduce
 
 - [Scientific guide](science/README.md) · [Model and heat convention](science/model.md) · [Reconstruction proof](science/reconstruction.md)
