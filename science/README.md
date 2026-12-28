@@ -12,6 +12,10 @@ At stationarity a two-bath conductor holds its energy fixed. The second law tell
 4. [Count the experiments](precision.md). The separation between sampled eigenvalues controls an inverse problem. At fixed accuracy, bounded strength, bounded eigenbasis condition and fixed dimension, an inverse-square worst-case law holds for a class containing the perturbed four-level pair.
 5. [Compare the evidence](../verification/README.md). A wrapped qutrit, a coherent doublet and a four-level collision test different steps of the argument. [Related work](../references/RELATED_WORK.md) identifies the inputs used in each step.
 
+## Adding a separate detector
+
+[Counting jumps](counts.md) starts with the four-level example. Follow [pairs](paired-exits.md) for the problem of assigning measured exit rates to physical levels, [equal exits](equal-exits.md) for the Poisson limit, and [a triple](triple.md) for the return-probability test. This experiment supplies extra observations beyond the one-lag precision model.
+
 ## Interpretation
 
 The observation time can be long. What matters for exact inversion is whether the measured channel still singles out the relevant invariant directions. A complete turn can be harmless when distinct decay factors keep modes distinguishable. It becomes dangerous when the sampled channel acts as a scalar on a subspace where several different thermal generators can act.

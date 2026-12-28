@@ -35,3 +35,9 @@ Three steps go beyond the review.
 3. [The measurement bound](../science/precision.md) separates exact uniqueness from statistical stability. The same spectral separation enters the reconstruction error and the difficulty of distinguishing two nearby channels.
 
 Return to [the numerical tests](../verification/README.md) to see which part of the argument would fail if temperature information, coherence or numerical precision were discarded.
+
+## From heat to clicks and back
+
+For [M24](MILESTONES.md) use Landi, Kewming, Mitchison and Potts, [PRX Quantum 5, 020201 (2024)](https://doi.org/10.1103/PRXQuantum.5.020201). In equations (115)–(116), give both directions of every energy-changing jump the same counting factor. Give a diagonal jump unit weight. Setting the common inelastic factor to zero removes the inelastic gain terms. Follow a stationary diagonal input for time s and sum the surviving probabilities. This gives the empty-window mixture in [Counting jumps](../science/counts.md).
+
+Return to the local detailed balance relation around equation (338). On an edge the larger rate points downhill, even when the net stationary flux points uphill. Use the log ratio of rates to orient a measured pair. To compute heat multiply the net flux by the signed energy change and retain only hot edges. Explain why this operation needs more information than the total click rate. [Quantum Counting Time Arrow](https://github.com/GoGoKo699/Quantum-Counting-Time-Arrow) treats the complementary problem of comparing count laws without assigning energy increments.

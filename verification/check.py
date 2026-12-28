@@ -188,6 +188,22 @@ def exact_minor():
                 if b == 1)
     require(slopes[:5] == [0] * 5 and slopes[5] == 4 * hot16 and hot16 == 882,
             "null tangent and hot-current slope")
+    dr = [sum(v for edge, v in zip(EDGES, TANGENT) if i in edge)
+          for i in range(4)]
+    require(dr == [-189, -291, 61, 419] and sum(dr) == 0, "exit tangent")
+    require(sum(-g * d for g, d in zip(ng, dr)) == -4 * 2987, "activity slope")
+    weights = dict(zip(EDGES, BATHS))
+    bounds = []
+    for i, j in EDGES:
+        middle = set(range(4)) - {i, j}
+        paths = [(i, *seq, j) for size in range(3)
+                 for seq in permutations(middle, size)]
+        sums = [sum(weights[tuple(sorted((a, b)))] * (LEVELS[b] - LEVELS[a])
+                    for a, b in zip(path, path[1:])) for path in paths]
+        bounds.append((min(sums), max(sums)))
+    require(bounds == [(1, 4), (3, 6), (7, 10), (1, 5), (3, 8), (1, 4)],
+            "tree path bounds")
+    print("Exact activity slope = -2987/4, path bounds =", bounds)
     print("Exact augmented determinant = -441/64, scaled hot slope = 441/8")
 
 
@@ -263,6 +279,15 @@ def resonance():
         currents.append(hot)
 
     q1, q2 = pair
+    intensity = [-sum(rho[i] * q[i, i] for i in range(4)) for q in pair]
+    require(intensity[0] - intensity[1] > mp.mpf("0.02"), "mean activity")
+    print("Stationary click rates", mp.nstr(intensity, 15))
+    for t0, expected in [(1, ["0.07461556657537", "0.07648499780015"]),
+                         (lag, ["2.58172598023e-45", "6.08235863271e-45"])]:
+        empty = [sum(rho[i] * mp.exp(t0 * q[i, i]) for i in range(4)) for q in pair]
+        require(max(abs(z / mp.mpf(ref) - 1) for z, ref in zip(empty, expected))
+                < mp.mpf("1e-10"), "empty-window probabilities")
+        print("No clicks over", mp.nstr(t0, 12), mp.nstr(empty, 15))
     require(abs(currents[0] - currents[1]) > mp.mpf("0.001"), "hot separation")
     bare = max(abs((q1 - q2)[i, i] + (q1 - q2)[j, j]) / 2 for i, j in EDGES)
     require(bare > mp.mpf("0.04"), "this pair needs adjusted dephasing")
